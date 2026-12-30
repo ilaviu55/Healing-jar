@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e8e8">
+<title>Healing Jar — Kenali Dirimu</title>
+<style>
+:root{--ink:#51454b;--muted:#85777e;--rose:#d99aa8;--cream:#fffaf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#fff8f3,#f8edf2 52%,#f0edf8);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 48px}
+.top{text-align:center;padding:22px 10px 10px}
+.eyebrow{font:600 11px Arial;letter-spacing:3px;text-transform:uppercase;color:#a47785}
+h1{font-size:clamp(38px,7vw,64px);font-weight:500;margin:10px 0 8px;letter-spacing:-1.5px}
+.sub{font:15px/1.7 Arial,sans-serif;color:var(--muted);max-width:600px;margin:0 auto}
+.panel{background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #8d68751a;border-radius:28px;padding:24px;margin:25px auto;max-width:760px}
+.jar-area{display:grid;place-items:center;min-height:245px}
+.jar{position:relative;width:190px;height:190px;border:5px solid #d6b9c1;border-top:0;border-radius:18px 18px 48px 48px;background:linear-gradient(110deg,#ffffffa8,#f8e8ee88);box-shadow:inset 10px 0 20px #fff9,0 15px 25px #9a71801c;display:flex;align-items:end;justify-content:center;padding:18px;overflow:hidden}
+.jar:before{content:"";position:absolute;top:-13px;left:-7px;width:194px;height:22px;border-radius:8px;background:#c99ba8;border:4px solid #bd8e9b}
+.jar:after{content:"";position:absolute;inset:8px;border:1px solid #ffffffb8;border-radius:12px 12px 38px 38px;pointer-events:none}
+.paper{position:absolute;width:48px;height:32px;border-radius:4px;box-shadow:0 3px 6px #8b657522;transform:rotate(var(--r))}
+.paper:nth-child(1){left:20px;bottom:25px;--r:-13deg;background:#f4d5dd}
+.paper:nth-child(2){left:65px;bottom:30px;--r:9deg;background:#e8e0f5}
+.paper:nth-child(3){right:20px;bottom:25px;--r:-7deg;background:#e0eee4}
+.paper:nth-child(4){left:42px;bottom:68px;--r:12deg;background:#f8e8c9}
+.paper:nth-child(5){right:36px;bottom:65px;--r:-14deg;background:#f1dce9}
+.jar-label{position:relative;z-index:2;background:#fffaf2dd;border:1px solid #fff;padding:9px 12px;border-radius:10px;font:11px Arial;letter-spacing:2px}
+button{border:0;border-radius:999px;padding:13px 21px;background:#b9798d;color:white;font:600 14px Arial;cursor:pointer;box-shadow:0 7px 18px #b9798d35;transition:.2s}
+button:hover{transform:translateY(-2px);background:#a9677d}
+.actions{text-align:center;margin-top:12px}
+.message{display:none;text-align:center;max-width:590px;margin:20px auto 0;padding:24px 22px;background:#fffaf6;border:1px solid #f0dfe4;border-radius:20px}
+.message.show{display:block;animation:pop .35s ease}
+.message small{font:600 10px Arial;letter-spacing:2px;text-transform:uppercase;color:#b07889}
+.message p{font-size:clamp(20px,4vw,27px);line-height:1.45;margin:12px 0 4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.categories{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:22px 0 0}
+.chip{background:#fff;border:1px solid #eadde2;color:#796a72;padding:9px 14px;border-radius:30px;font:12px Arial;cursor:pointer;box-shadow:none}
+.chip:hover{background:#f8edf2}
+.chip.active{background:#e9d6df;border-color:#d8b6c3;color:#684b58}
+h2{text-align:center;font-size:24px;font-weight:500;margin:0 0 10px}
+.desc{text-align:center;color:var(--muted);font:13px/1.7 Arial,sans-serif}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.info div{background:#fff;border-radius:16px;padding:16px;text-align:center}
+.info b{display:block;font:600 12px Arial;margin-bottom:6px}
+.info span{font:12px/1.5 Arial;color:var(--muted)}
+.prompt{background:#fff7f2;border:1px solid #f0e1dc;border-radius:18px;padding:18px;margin-top:18px}
+.prompt h3{font:600 13px Arial;margin:0 0 8px;color:#966879}
+.prompt p{font:14px/1.7 Arial;color:#75666e;margin:0}
+footer{text-align:center;font:11px/1.7 Arial;color:#968891;padding:20px 0 0}
+@media(max-width:600px){.panel{padding:18px}.info{grid-template-columns:1fr}.wrap{padding-top:18px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="eyebrow">A little reminder for your heart</div>
+<h1>Healing Jar</h1>
+<p class="sub">Kenali Dirimu, Hargai Prosesmu · Ruang kecil untuk memahami perasaan, mengenali kelebihan, menerima kekurangan, dan menemukan hal-hal berharga dalam dirimu.</p>
+</header>
+
+<section class="panel">
+<div class="jar-area">
+<div class="jar" aria-label="Ilustrasi toples berisi kertas pesan">
+<i class="paper"></i><i class="paper"></i><i class="paper"></i><i class="paper"></i><i class="paper"></i>
+<span class="jar-label">KNOW • LOVE • GROW</span>
+</div>
+</div>
+<div class="actions"><button id="draw">Ambil Pesan untuk Mengenal Dirimu ✨</button></div>
+<div class="message" id="message" aria-live="polite">
+<small id="kind">Pesan untukmu</small><p id="words"></p>
+</div>
+<div class="categories" id="categories">
+<button class="chip active" data-cat="Semua">Semua pesan</button>
+<button class="chip" data-cat="Mengenal Diri">Mengenal diri</button>
+<button class="chip" data-cat="Kelebihan">Kelebihan diri</button>
+<button class="chip" data-cat="Penerimaan">Penerimaan diri</button>
+<button class="chip" data-cat="Perasaan">Memahami perasaan</button>
+<button class="chip" data-cat="Nilai Diri">Nilai dan tujuan</button>
+<button class="chip" data-cat="Motivasi">Motivasi</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Mulai dengan memahami dirimu</h2>
+<p class="desc">Mengenal diri bukan tentang menjadi sempurna. Ini tentang memahami siapa dirimu, apa yang kamu rasakan, apa yang kamu butuhkan, dan ke arah mana kamu ingin bertumbuh.</p>
+<div class="info">
+<div><b>01 · Ambil pesan</b><span>Pilih kategori atau biarkan jar memilih satu pesan secara acak.</span></div>
+<div><b>02 · Resapi maknanya</b><span>Baca perlahan dan pikirkan hubungannya dengan pengalamanmu.</span></div>
+<div><b>03 · Kenali dirimu</b><span>Jawab pertanyaan refleksi dengan jujur tanpa menghakimi diri sendiri.</span></div>
+</div>
+<div class="prompt">
+<h3>Pertanyaan kecil untuk dirimu</h3>
+<p id="reflection">Apa tiga hal yang paling kamu sukai dari dirimu, baik sifat, kebiasaan, maupun cara kamu memperlakukan orang lain?</p>
+<div class="actions"><button class="chip" id="nextPrompt">Pertanyaan berikutnya ↗</button></div>
+</div>
+</section>
+<footer>HEALING JAR · MEDIA REFLEKSI DAN PENGUATAN DIRI<br>Gunakan sebagai teman refleksi. Kamu boleh mencari dukungan dari orang tepercaya saat membutuhkannya.</footer>
+</main>
+
+<script>
+const notes=[
+["Mengenal Diri","Kamu adalah pribadi yang terus berkembang. Beri dirimu kesempatan untuk mengenal diri lebih dalam."],
+["Mengenal Diri","Apa yang membuatmu merasa paling nyaman menjadi dirimu sendiri? Jawab dengan jujur."],
+["Mengenal Diri","Kamu tidak harus selalu tahu semua jawaban. Mengenal diri adalah proses yang berjalan sedikit demi sedikit."],
+["Mengenal Diri","Pengalamanmu, pilihanmu, dan cara kamu memandang dunia ikut membentuk dirimu."],
+["Kelebihan","Coba ingat satu hal yang pernah berhasil kamu lakukan. Itu bukti bahwa kamu memiliki kemampuan."],
+["Kelebihan","Kebaikan hati, kemauan belajar, dan keberanian mencoba juga merupakan kelebihan."],
+["Kelebihan","Jangan abaikan kemajuan kecil. Hal sederhana yang kamu lakukan tetap berarti."],
+["Kelebihan","Kamu memiliki keunikan yang tidak harus dibandingkan dengan perjalanan orang lain."],
+["Penerimaan","Kamu boleh memiliki kekurangan sambil tetap menghargai dirimu sendiri."],
+["Penerimaan","Kesalahan tidak menjadikan seluruh dirimu buruk. Kamu selalu punya kesempatan untuk belajar."],
+["Penerimaan","Terimalah bahwa kamu bisa merasa kuat sekaligus membutuhkan bantuan."],
+["Penerimaan","Berbicaralah kepada dirimu dengan kata-kata yang akan kamu berikan kepada seorang teman."],
+["Perasaan","Semua perasaan layak dikenali. Cobalah memahami apa yang ingin disampaikan oleh perasaanmu."],
+["Perasaan","Saat merasa lelah, tanyakan pada diri sendiri: istirahat atau dukungan seperti apa yang sedang kubutuhkan?"],
+["Perasaan","Kamu tidak perlu menyembunyikan perasaan hanya agar terlihat baik-baik saja."],
+["Perasaan","Berhenti sejenak dan beri nama pada perasaanmu. Memahaminya adalah langkah awal merawat diri."],
+["Nilai Diri","Apa hal yang paling penting bagimu dalam menjalani hidup? Pegang nilai itu saat menentukan pilihan."],
+["Nilai Diri","Kamu berhak memiliki batasan dan mengatakan tidak pada hal yang tidak baik bagimu."],
+["Nilai Diri","Pikirkan pribadi seperti apa yang ingin kamu tumbuhkan, bukan hanya pencapaian yang ingin kamu raih."],
+["Nilai Diri","Langkah kecil yang sesuai dengan nilai hidupmu lebih berarti daripada memaksakan diri mengikuti orang lain."],
+["Motivasi","Kamu tidak harus berlari. Langkah kecil yang konsisten tetap membawamu maju."],
+["Motivasi","Prosesmu tidak harus sama dengan orang lain. Setiap orang memiliki waktunya sendiri."],
+["Motivasi","Hari ini adalah kesempatan untuk mencoba, belajar, dan memperlakukan diri dengan lebih baik."],
+["Motivasi","Kamu layak bangga pada dirimu karena terus belajar dan bertumbuh."]
+];
+const prompts=[
+"Apa tiga hal yang paling kamu sukai dari dirimu, baik sifat, kebiasaan, maupun cara kamu memperlakukan orang lain?",
+"Kapan kamu merasa paling menjadi diri sendiri? Apa yang sedang kamu lakukan saat itu?",
+"Apa satu kelebihan yang sering tidak kamu sadari tetapi mungkin dilihat orang lain?",
+"Hal apa yang akhir-akhir ini paling sering membuatmu merasa senang, sedih, atau khawatir?",
+"Apa yang biasanya kamu butuhkan ketika sedang merasa lelah atau banyak pikiran?",
+"Nilai apa yang paling penting bagimu dalam berteman dan mengambil keputusan?",
+"Apa batasan yang perlu kamu jaga agar tetap merasa nyaman dan dihargai?",
+"Apa satu hal kecil yang ingin kamu pelajari atau perbaiki tanpa memaksa diri menjadi sempurna?"
+];
+let selected="Semua",last=-1,promptIndex=0;
+const box=document.getElementById("message");
+document.getElementById("draw").addEventListener("click",()=>{
+ const list=notes.filter(n=>selected==="Semua"||n[0]===selected);
+ let idx=Math.floor(Math.random()*list.length);
+ if(list.length>1&&idx===last)idx=(idx+1)%list.length;
+ last=idx;
+ document.getElementById("kind").textContent=list[idx][0];
+ document.getElementById("words").textContent=list[idx][1];
+ box.classList.remove("show");void box.offsetWidth;box.classList.add("show");
+});
+document.querySelectorAll(".chip[data-cat]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");selected=b.dataset.cat;last=-1;
+}));
+document.getElementById("nextPrompt").addEventListener("click",()=>{
+ promptIndex=(promptIndex+1)%prompts.length;
+ document.getElementById("reflection").textContent=prompts[promptIndex];
+});
+</script>
+</body>
+</html>
